@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f65df'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3E%3F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./normalize.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <h1>Quiz App</h1>
+      <span class="api-status" id="apiStatus" role="status">Connecting…</span>
+    </header>
+    <p class="subtitle">Test your knowledge with questions from Open Trivia DB</p>
+
+    <p id="message" aria-live="polite"></p>
+
+    <!-- 1. Start screen -->
+    <section id="setupScreen" class="screen">
+      <form id="setupForm">
+        <label for="categorySelect">Category</label>
+        <select id="categorySelect">
+          <option value="">Any category</option>
+        </select>
+
+        <label for="difficultySelect">Difficulty</label>
+        <select id="difficultySelect">
+          <option value="">Any difficulty</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <label for="amountSelect">Number of questions</label>
+        <select id="amountSelect">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="15">15</option>
+        </select>
+
+        <button type="submit" id="startBtn">Start quiz</button>
+      </form>
+      <p class="best" id="bestScore"></p>
+    </section>
+
+    <!-- 2. Quiz screen -->
+    <section id="quizScreen" class="screen" hidden>
+      <div class="quiz-top">
+        <span id="counter">Question 1 / 10</span>
+        <span id="score">Score: 0</span>
+        <span id="timer" class="timer">15</span>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+
+      <p id="questionMeta" class="question-meta"></p>
+      <h2 id="questionText">Question</h2>
+      <ul id="answers" class="answers"></ul>
+
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <button type="button" id="nextBtn" hidden>Next question</button>
+    </section>
+
+    <!-- 3. Result screen -->
+    <section id="resultScreen" class="screen" hidden>
+      <h2>Quiz finished!</h2>
+      <p id="resultEmoji" class="result-emoji">🏆</p>
+      <p id="resultScore" class="result-score">0 / 0</p>
+      <p id="resultText" class="result-text"></p>
+      <p class="best" id="resultBest"></p>
+      <button type="button" id="restartBtn">Play again</button>
+    </section>
+  </main>
+  <script src="./script.js"></script>
+</body>
+</html>
