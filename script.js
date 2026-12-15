@@ -2,6 +2,8 @@ const API_URL = "https://opentdb.com";
 const REQUEST_TIMEOUT = 10000; // 10 seconds
 const QUESTION_TIME = 15; // seconds per question
 const BEST_KEY = "quiz-best-result";
+const HISTORY_KEY = "quiz-history";
+const HISTORY_LIMIT = 5;
 
 const apiStatus = document.getElementById("apiStatus");
 const message = document.getElementById("message");
@@ -32,6 +34,11 @@ const resultScore = document.getElementById("resultScore");
 const resultText = document.getElementById("resultText");
 const resultBest = document.getElementById("resultBest");
 const restartBtn = document.getElementById("restartBtn");
+const historyBox = document.getElementById("historyBox");
+const historyList = document.getElementById("historyList");
+const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+const reviewBox = document.getElementById("reviewBox");
+const reviewList = document.getElementById("reviewList");
 
 let questions = [];
 let current = 0;
@@ -39,6 +46,7 @@ let score = 0;
 let locked = false;
 let timeLeft = QUESTION_TIME;
 let timerId = null;
+let mistakes = [];
 
 /* ---------- helpers ---------- */
 
@@ -114,9 +122,65 @@ function bestText(best) {
 
 function showBest() {
   bestScore.textContent = bestText(loadBest());
+  renderHistory();
 }
 
 /* ---------- categories ---------- */
+/* ---------- history and review ---------- */
+
+function loadHistory() {
+  try {
+    const list = JSON.parse(localStorage.getItem(HISTORY_KEY));
+    return Array.isArray(list) ? list : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function addHistory(entry) {
+  const list = [entry, ...loadHistory()].slice(0, HISTORY_LIMIT);
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+  } catch (error) {
+    // storage is not available, the quiz still works
+  }
+}
+
+function renderHistory() {
+  const list = loadHistory();
+  historyBox.hidden = list.length === 0;
+  historyList.textContent = "";
+  list.forEach((entry) => {
+    const li = document.createElement("li");
+    li.textContent = entry.date + ": " + entry.score + " / " + entry.total + " (" + entry.percent + "%)";
+    historyList.appendChild(li);
+  });
+}
+
+function renderReview() {
+  reviewBox.hidden = mistakes.length === 0;
+  reviewList.textContent = "";
+  mistakes.forEach((item) => {
+    const li = document.createElement("li");
+    const question = document.createElement("strong");
+    question.textContent = item.text;
+    const detail = document.createElement("span");
+    detail.textContent = "Your answer: " + (item.yours === null ? "no answer (time is up)" : item.yours) + ". Correct: " + item.correct;
+    li.appendChild(question);
+    li.appendChild(detail);
+    reviewList.appendChild(li);
+  });
+}
+
+function clearHistory() {
+  try {
+    localStorage.removeItem(HISTORY_KEY);
+  } catch (error) {
+    // nothing to clear
+  }
+  renderHistory();
+}
+
 
 async function loadCategories() {
   try {
@@ -184,6 +248,7 @@ async function startQuiz(event) {
     current = 0;
     score = 0;
     showScreen(quizScreen);
+    mistakes = [];
     showQuestion();
   } catch (error) {
     if (error.name === "AbortError") {
@@ -260,6 +325,9 @@ function handleAnswer(answer) {
 
   const item = questions[current];
   const isCorrect = answer === item.correct;
+  if (!isCorrect) {
+    mistakes.push({ text: item.text, yours: answer, correct: item.correct });
+  }
 
   answersList.querySelectorAll("button").forEach((button) => {
     button.disabled = true;
@@ -327,6 +395,8 @@ function finishQuiz() {
   }
 
   showScreen(resultScreen);
+  addHistory({ score: score, total: total, percent: percent, date: new Date().toLocaleDateString("en-GB") });
+  renderReview();
 }
 
 function restart() {
@@ -340,6 +410,7 @@ function restart() {
 setupForm.addEventListener("submit", startQuiz);
 nextBtn.addEventListener("click", nextQuestion);
 restartBtn.addEventListener("click", restart);
+clearHistoryBtn.addEventListener("click", clearHistory);
 
 // keys 1-4 choose an answer
 document.addEventListener("keydown", (event) => {
