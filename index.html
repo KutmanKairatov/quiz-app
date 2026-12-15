@@ -44,6 +44,11 @@
         <button type="submit" id="startBtn">Start quiz</button>
       </form>
       <p class="best" id="bestScore"></p>
+      <div id="historyBox" class="history" hidden>
+        <h3>Recent games</h3>
+        <ul id="historyList"></ul>
+        <button type="button" id="clearHistoryBtn" class="link-btn">Clear history</button>
+      </div>
     </section>
 
     <!-- 2. Quiz screen -->
@@ -70,6 +75,10 @@
       <p id="resultScore" class="result-score">0 / 0</p>
       <p id="resultText" class="result-text"></p>
       <p class="best" id="resultBest"></p>
+      <div id="reviewBox" class="review" hidden>
+        <h3>Review your mistakes</h3>
+        <ul id="reviewList"></ul>
+      </div>
       <button type="button" id="restartBtn">Play again</button>
     </section>
   </main>
