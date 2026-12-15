@@ -204,3 +204,13 @@ button:focus-visible {
 .result-emoji { margin: 12px 0 4px; font-size: 64px; }
 .result-score { font-size: 44px; font-weight: 700; color: var(--blue); }
 .result-text { margin-top: 6px; color: var(--muted); }
+
+/* ----- history and review ----- */
+.history, .review { margin-top: 18px; text-align: left; }
+.history h3, .review h3 { margin: 0 0 8px; font-size: 16px; }
+.history ul, .review ul { margin: 0; padding: 0; list-style: none; }
+.history li { padding: 6px 0; border-bottom: 1px solid #e6e8f2; color: var(--muted); font-size: 14px; }
+.review li { margin-bottom: 10px; padding: 10px 12px; border-radius: 10px; background: #fdf0f0; font-size: 14px; }
+.review strong { display: block; margin-bottom: 4px; }
+.review span { color: var(--muted); }
+.link-btn { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--blue); font-size: 13px; cursor: pointer; text-decoration: underline; width: auto; }
